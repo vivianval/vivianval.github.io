@@ -1,59 +1,202 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Stress Estimation in Distracted Driving</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Combining Facial Videos and Biosignals for Stress Estimation During Driving</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#111}
-    .wrap{max-width:980px;margin:0 auto;padding:28px}
-    h1{font-size:34px;margin:0 0 8px}
-    .subtitle{color:#444;margin:0 0 18px;font-size:16px}
-    .btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
-    .btn{display:inline-block;padding:10px 14px;border:1px solid #ddd;border-radius:12px;text-decoration:none;color:#111;background:#fff}
-    .btn:hover{border-color:#bbb}
-    .card{border:1px solid #eee;border-radius:16px;padding:16px}
-    .muted{color:#555;line-height:1.45}
-    code,pre{background:#f6f6f6;border-radius:12px}
-    pre{padding:14px;overflow:auto}
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #333;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.1em;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.3em;
+    }
+    .conference {
+      font-size: 1.1em;
+      color: #1a73e8;
+      margin-bottom: 1.4em;
+      font-weight: 500;
+    }
+    .authors {
+      font-size: 1em;
+      line-height: 1.8;
+      margin-bottom: 0.6em;
+    }
+    .authors a {
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .affiliations {
+      font-size: 0.95em;
+      line-height: 1.6;
+      margin-bottom: 1.6em;
+    }
+    .buttons {
+      margin-top: 30px;
+    }
+    .buttons a {
+      display: inline-block;
+      margin: 10px 12px 0 0;
+      padding: 10px 20px;
+      background-color: #333;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95em;
+      transition: background-color 0.3s ease;
+    }
+    .buttons a:hover {
+      background-color: #555;
+    }
+    .buttons a i {
+      margin-right: 8px;
+    }
+    .section {
+      margin-top: 60px;
+      text-align: center;
+    }
+    .section h2 {
+      font-size: 1.55em;
+      margin-bottom: 20px;
+    }
+    .section p {
+      max-width: 820px;
+      margin: 0 auto 20px auto;
+      text-align: justify;
+      line-height: 1.65;
+    }
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      margin-top: 25px;
+    }
+    figure {
+      margin: 40px auto;
+      text-align: center;
+    }
+    figure img {
+      width: 90%;
+      max-width: 760px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    figure figcaption {
+      margin-top: 12px;
+      font-size: 0.95em;
+      font-style: italic;
+      color: #555;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    pre {
+      background-color: #f7f7f7;
+      padding: 16px;
+      border-left: 4px solid #1a73e8;
+      overflow-x: auto;
+      text-align: left;
+      max-width: 900px;
+      margin: 40px auto;
+      font-size: 0.9em;
+    }
   </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <h1>Reliable stress recognition from facial videos using EMOCA-derived 3D facial dynamics</h1>
-    <p class="subtitle">Paraskevi “Vivi” Valergaki · FORTH / HCCV</p>
+  <div class="container">
 
-    <div class="btns">
-      <a class="btn" href="https://github.com/vivianval/Stress-Estimation-Distracted-Driving-">Code</a>
-      <a class="btn" href="https://raw.githubusercontent.com/vivianval/Stress-Estimation-Distracted-Driving-/main/paper/paper.pdf">Paper (PDF)</a>
-      <a class="btn" href="#" onclick="alert('arXiv link will be added once the submission is live.'); return false;">arXiv (soon)</a>
+    <h1>Combining Facial Videos and Biosignals for Stress Estimation During Driving</h1>
+    <div class="conference">Official repository of an ICPR 2026 submission</div>
+
+    <div class="authors">
+      Paraskevi Valergaki<sup>2</sup>,
+      Vassilis C. Nicodemou<sup>2</sup>,
+      Iason Oikonomidis<sup>2</sup>,
+      Antonis Argyros<sup>1,2</sup>,
+      Anastasios Roussos<sup>2</sup>
     </div>
 
-    <div class="card">
-      <h2 style="margin-top:0">Abstract</h2>
-      <p class="muted">
-        <!-- Paste your abstract here -->
-        We study stress during distracted driving using EMOCA-derived 3D expression and pose coefficients and Transformer-based temporal modeling.
-        Cross-modal attention fusion with physiological signals achieves the best performance, highlighting the value of temporal dynamics and modality interaction.
+    <div class="affiliations">
+      <sup>1</sup>Computer Science Department, University of Crete, Heraklion, Greece<br/>
+      <sup>2</sup>Institute of Computer Science (ICS), Foundation for Research & Technology – Hellas (FORTH), Heraklion, Greece
+    </div>
+
+    <div class="buttons">
+      <a href="https://raw.githubusercontent.com/vivianval/Stress-Estimation-Distracted-Driving-/main/paper/paper.pdf" target="_blank">
+        <i class="fas fa-file-pdf"></i> Paper (PDF)
+      </a>
+      <a href="https://github.com/vivianval/Stress-Estimation-Distracted-Driving-" target="_blank">
+        <i class="fab fa-github"></i> Code
+      </a>
+      <a href="#" onclick="alert('arXiv link will be added once the submission is public.'); return false;">
+        <i class="fas fa-external-link-alt"></i> arXiv (soon)
+      </a>
+    </div>
+
+    <div class="section">
+      <h2>Abstract</h2>
+      <p>
+        Reliable stress recognition from facial videos is challenging due to stress’s subjective nature and voluntary facial control.
+        While most methods rely on Facial Action Units, the role of disentangled 3D facial geometry remains underexplored.
+        We address this by analyzing stress during distracted driving using EMOCA-derived 3D expression and pose coefficients.
+        Paired hypothesis tests between baseline and stressor phases reveal that 41 of 56 coefficients show consistent,
+        phase-specific stress responses comparable to physiological markers.
+        Building on this, we propose a Transformer-based temporal modeling framework and assess unimodal, early-fusion,
+        and cross-modal attention strategies.
+        Cross-Modal Attention fusion of EMOCA and physiological signals achieves best performance (AUROC 92%, Accuracy 86.7%),
+        with EMOCA–gaze fusion also competitive (AUROC 91.8%).
+        This highlights the effectiveness of temporal modeling and cross-modal attention for stress recognition.
       </p>
-
-      <h2>What’s in this repo?</h2>
-      <ul class="muted">
-        <li>Training / evaluation code and subject-wise CV setup</li>
-        <li>EMOCA feature processing + windowing</li>
-        <li>Baselines and cross-modal attention models</li>
-      </ul>
-
-      <h2>Citation</h2>
-      <pre><code>@article{valergaki2026stress,
-  title  = {Reliable stress recognition from facial videos using EMOCA-derived 3D facial dynamics},
-  author = {Valergaki, Paraskevi and ...},
-  year   = {2026},
-  note   = {Preprint}
-}</code></pre>
     </div>
 
-    <p class="muted" style="margin-top:18px">Last updated: Jan 2026</p>
+    <div class="section">
+      <h2>Teaser Video</h2>
+      <iframe src="https://www.youtube.com/embed/FJRQTFjHY30" allowfullscreen></iframe>
+    </div>
+
+    <!-- Optional GIF teaser later
+    <figure>
+      <img src="assets/demo.gif" alt="Stress estimation teaser">
+      <figcaption>Qualitative visualization of facial dynamics and stress-related responses.</figcaption>
+    </figure>
+    -->
+
+    <div class="section">
+      <h2>BibTeX</h2>
+      <pre>
+@inproceedings{valergaki2026stress,
+  title     = {Combining Facial Videos and Biosignals for Stress Estimation During Driving},
+  author    = {Valergaki, Paraskevi and Nicodemou, Vassilis C. and Oikonomidis, Iason
+               and Argyros, Antonis and Roussos, Anastasios},
+  booktitle = {International Conference on Pattern Recognition (ICPR)},
+  year      = {2026},
+  note      = {Submitted}
+}
+      </pre>
+    </div>
+
   </div>
 </body>
 </html>
+
