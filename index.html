@@ -159,29 +159,41 @@
       <a href="https://github.com/vivianval/Stress-Estimation-Distracted-Driving-" target="_blank">
         <i class="fab fa-github"></i> Code
       </a>
-      <a href="#" onclick="alert('arXiv link will be added once the submission is public.'); return false;">
-        <i class="fas fa-external-link-alt"></i> arXiv (soon)
+      <a href="https://arxiv.org/pdf/2601.04376" target="_blan">
+        <i class="fas fa-external-link-alt"></i> arXiv
       </a>
     </div>
 
     <div class="section">
       <h2>Abstract</h2>
       <p>
-        Reliable stress recognition from facial videos is challenging due to stress’s subjective nature and voluntary facial control.
-        While most methods rely on Facial Action Units, the role of disentangled 3D facial geometry remains underexplored.
-        We address this by analyzing stress during distracted driving using EMOCA-derived 3D expression and pose coefficients.
-        Paired hypothesis tests between baseline and stressor phases reveal that 41 of 56 coefficients show consistent,
-        phase-specific stress responses comparable to physiological markers.
-        Building on this, we propose a Transformer-based temporal modeling framework and assess unimodal, early-fusion,
-        and cross-modal attention strategies.
-        Cross-Modal Attention fusion of EMOCA and physiological signals achieves best performance (AUROC 92%, Accuracy 86.7%),
-        with EMOCA–gaze fusion also competitive (AUROC 91.8%).
-        This highlights the effectiveness of temporal modeling and cross-modal attention for stress recognition.
+        Reliable stress recognition is critical in applications such as
+medical monitoring and safety-critical systems, including real-world driv-
+ing. While stress is commonly detected using physiological signals such as
+perinasal perspiration and heart rate, facial activity provides complemen-
+tary cues that can be captured unobtrusively from video. We propose a
+multimodal stress estimation framework that combines facial videos and
+physiological signals, remaining effective even when biosignal acquisition
+is challenging. Facial behavior is represented using a dense 3D Morphable
+Model, yielding a 56-dimensional descriptor that captures subtle expres-
+sion and head-pose dynamics over time. To investigate the correlation
+between stress and facial motions, we perform extensive experiments in-
+volving also physiological markers. Paired hypothesis tests between base-
+line and stressor phases show that 38 of 56 facial components exhibit
+consistent, phase-specific stress responses comparable to physiological
+markers. Building on these findings, we introduce a Transformer-based
+temporal modeling framework and evaluate unimodal, early-fusion, and
+cross-modal attention strategies. Combining 3D-derived facial features
+with physiological signals via cross-modal attention substantially im-
+proves performance over physiological signals alone, increasing AUROC
+from 52.7% and accuracy from 51.0% to 92.0% and 86.7%, respectively.
+Although evaluated on driving data, the proposed framework and pro-
+tocol may readily generalize to other stress estimation settings
       </p>
     </div>
 
     <div class="section">
-      <h2>Teaser Video</h2>
+      <h2>Feature Visualization Video</h2>
       <iframe src="https://www.youtube.com/embed/FJRQTFjHY30" allowfullscreen></iframe>
     </div>
 
@@ -200,7 +212,7 @@
       <figure>
         <img src="CrossModalAttentionfinall.png" alt="Cross-modal attention fusion">
         <figcaption>
-          Cross-modal attention fusion architecture for integrating EMOCA-derived facial features
+          Cross-modal attention fusion architecture for integrating 3D-derived facial features
           with biosignals.
         </figcaption>
       </figure>
